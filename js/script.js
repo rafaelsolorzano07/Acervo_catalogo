@@ -141,7 +141,7 @@ function abrirDetalhes(id) {
   itemAberto = item;
   document.getElementById("modal-titulo").textContent = item.titulo;
   document.getElementById("modal-corpo").innerHTML = `
-    <p><span class="badge badge-cat card-item ${item.categoria}">${NOMES[item.categoria]}</span></p>
+    <p><span class="badge badge-cat ${item.categoria}">${NOMES[item.categoria]}</span></p>
     <p class="mb-1"><strong>Autor/Diretor/Estúdio:</strong> ${esc(item.autor)}</p>
     <p class="mb-1"><strong>Ano:</strong> ${item.ano}</p>
     <p class="mb-3"><strong>Nota:</strong> ★ ${Number(item.nota).toFixed(1)}</p>

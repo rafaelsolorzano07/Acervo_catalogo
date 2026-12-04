@@ -113,3 +113,10 @@ h1, h2, h3, .navbar-brand {
   .slide-destaque { padding: 2rem 3rem; }
   .slide-destaque h3 { font-size: 1.5rem; }
 }
+
+/* Etiqueta de categoria (usada também no modal) */
+.badge-cat { background: var(--cor); color: #fff; font-weight: 600; }
+.badge-cat.filme { --cor: var(--filme); }
+.badge-cat.serie { --cor: var(--serie); }
+.badge-cat.jogo  { --cor: var(--jogo); }
+.badge-cat.livro { --cor: var(--livro); }
