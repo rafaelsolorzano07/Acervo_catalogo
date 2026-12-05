@@ -77,6 +77,12 @@ function esc(texto) {
   return div.innerHTML;
 }
 
+// Converte a nota de 0 a 10 em 5 estrelas
+function estrelas(nota) {
+  const cheias = Math.round(nota / 2);
+  return "★".repeat(cheias) + "☆".repeat(5 - cheias);
+}
+
 // ---------- Render do catálogo ----------
 function filtrar() {
   const termo = campoBusca.value.trim().toLowerCase();
@@ -107,7 +113,7 @@ function renderizar() {
         <div class="card-body">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <span class="badge badge-cat">${NOMES[i.categoria]}</span>
-            <span class="nota">★ ${Number(i.nota).toFixed(1)}</span>
+            <span class="nota">${estrelas(i.nota)} ${Number(i.nota).toFixed(1)}</span>
           </div>
           <h3 class="card-title h5">${esc(i.titulo)}</h3>
           <p class="autor mb-2">${esc(i.autor)} · ${i.ano}</p>
@@ -129,7 +135,7 @@ function renderizarCarrossel() {
         <span class="text-muted">${NOMES[i.categoria]} · ${i.ano}</span>
         <h3>${esc(i.titulo)}</h3>
         <p>${esc(i.descricao)}</p>
-        <span class="nota" style="color: var(--destaque); font-weight: 700;">★ ${Number(i.nota).toFixed(1)}</span>
+        <span class="nota" style="color: var(--destaque); font-weight: 700;">${estrelas(i.nota)} ${Number(i.nota).toFixed(1)}</span>
       </div>
     </div>`).join("");
 }
@@ -144,7 +150,7 @@ function abrirDetalhes(id) {
     <p><span class="badge badge-cat ${item.categoria}">${NOMES[item.categoria]}</span></p>
     <p class="mb-1"><strong>Autor/Diretor/Estúdio:</strong> ${esc(item.autor)}</p>
     <p class="mb-1"><strong>Ano:</strong> ${item.ano}</p>
-    <p class="mb-3"><strong>Nota:</strong> ★ ${Number(item.nota).toFixed(1)}</p>
+    <p class="mb-3"><strong>Nota:</strong> ${estrelas(item.nota)} ${Number(item.nota).toFixed(1)}</p>
     <p>${esc(item.descricao)}</p>`;
   modal.show();
 }
