@@ -93,6 +93,21 @@ function filtrar() {
   });
 }
 
+// Mostra a quantidade de itens em cada botão de filtro
+const ROTULOS = { todos: "Todos", filme: "Filmes", serie: "Séries", jogo: "Jogos", livro: "Livros" };
+
+function atualizarContadores() {
+  const termo = campoBusca.value.trim().toLowerCase();
+  const encontrados = itens.filter(i =>
+    i.titulo.toLowerCase().includes(termo) || i.autor.toLowerCase().includes(termo)
+  );
+  filtros.querySelectorAll("button[data-categoria]").forEach(botao => {
+    const cat = botao.dataset.categoria;
+    const qtd = cat === "todos" ? encontrados.length : encontrados.filter(i => i.categoria === cat).length;
+    botao.textContent = `${ROTULOS[cat]} (${qtd})`;
+  });
+}
+
 function ordenar(lista) {
   const criterios = {
     "nota-desc": (a, b) => b.nota - a.nota,
@@ -107,6 +122,7 @@ function ordenar(lista) {
 
 function renderizar() {
   const lista = ordenar(filtrar());
+    atualizarContadores();
   container.innerHTML = lista.map(i => `
     <div class="col-12 col-sm-6 col-lg-4">
       <article class="card card-item h-100 ${i.categoria}" data-id="${i.id}" tabindex="0" role="button" aria-label="Ver detalhes de ${esc(i.titulo)}">
