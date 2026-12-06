@@ -39,7 +39,7 @@
 
     <section id="destaques" class="container py-5">
       <h2 class="mb-4">Destaques</h2>
-      <div id="carrossel" class="carousel slide" data-bs-ride="carousel">
+        <div id="carrossel" class="carousel slide carousel-fade" data-bs-ride="carousel">
         <div class="carousel-inner" id="carrossel-itens"></div>
         <button class="carousel-control-prev" type="button" data-bs-target="#carrossel" data-bs-slide="prev">
           <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -121,6 +121,11 @@
           <label for="nota" class="form-label">Nota (0 a 10)</label>
           <input type="number" class="form-control" id="nota" required min="0" max="10" step="0.1">
           <div class="invalid-feedback">A nota deve ficar entre 0 e 10.</div>
+        </div>
+                <div class="col-12">
+          <label for="imagem" class="form-label">Link da imagem (opcional)</label>
+          <input type="url" class="form-control" id="imagem" placeholder="https://...">
+          <div class="invalid-feedback">Cole um link completo, começando com http:// ou https://.</div>
         </div>
         <div class="col-12">
           <label for="descricao" class="form-label">Descrição</label>

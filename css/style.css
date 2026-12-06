@@ -120,3 +120,56 @@ h1, h2, h3, .navbar-brand {
 .badge-cat.serie { --cor: var(--serie); }
 .badge-cat.jogo  { --cor: var(--jogo); }
 .badge-cat.livro { --cor: var(--livro); }
+
+/* Capas: pôster inteiro na frente, a mesma imagem borrada ao fundo */
+.capa { position: relative; height: 300px; overflow: hidden; background: #0f111a; }
+.capa-fundo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; filter: blur(18px) brightness(.55); transform: scale(1.2);
+}
+.capa-img { position: relative; width: 100%; height: 100%; object-fit: contain; display: block; }
+.capa-modal { height: 380px; border-radius: .375rem; margin-bottom: 1rem; }
+
+/* ---------- Animações ---------- */
+@keyframes subir {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes zoom-suave {
+  from { opacity: 0; transform: scale(1.06); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Cards entram ao trocar de filtro ou buscar (com atraso por coluna) */
+#cards > div { animation: subir .45s ease both; }
+#cards > div:nth-child(3n+2) { animation-delay: .06s; }
+#cards > div:nth-child(3n+3) { animation-delay: .12s; }
+
+/* Modal: sobe com um leve zoom */
+.modal.fade .modal-dialog { transform: translateY(40px) scale(.94); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.modal.show .modal-dialog { transform: none; }
+.modal-body .capa-modal img.capa-img { animation: zoom-suave .5s ease both; }
+
+/* Destaques: o texto de cada slide entra em sequência */
+.carousel-item.active .slide-texto > * { animation: subir .6s ease both; }
+.carousel-item.active .slide-texto > :nth-child(2) { animation-delay: .1s; }
+.carousel-item.active .slide-texto > :nth-child(3) { animation-delay: .2s; }
+.carousel-item.active .slide-texto > :nth-child(4) { animation-delay: .3s; }
+
+/* Respeita quem desativa animações no sistema */
+@media (prefers-reduced-motion: reduce) {
+  #cards > div, .carousel-item.active .slide-texto > *, .modal-body .capa-modal img.capa-img { animation: none; }
+}
+
+/* Setas do carrossel: mais estreitas, para não ficarem sobre o texto */
+.carousel-control-prev, .carousel-control-next { width: 4.5rem; }
+
+/* Destaques com capa */
+.slide-destaque { flex-direction: row; align-items: center; gap: 2rem; }
+.capa-slide { width: 170px; height: 240px; flex: none; border-radius: .375rem; }
+.slide-texto { flex: 1; }
+
+@media (max-width: 576px) {
+  .slide-destaque { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .capa-slide { width: 100%; height: 200px; }
+}

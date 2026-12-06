@@ -83,6 +83,13 @@ function estrelas(nota) {
   return "★".repeat(cheias) + "☆".repeat(5 - cheias);
 }
 
+// Capa do item: usa o campo "imagem" (link) ou o arquivo img/<id>.jpg
+function capa(item, extra = "") {
+  const origem = item.imagem || (item.id < 100000 ? `img/${item.id}.jpg` : "");
+  if (!origem) return "";
+    return `<div class="capa ${extra}"><img class="capa-fundo" src="${esc(origem)}" alt="" aria-hidden="true"><img class="capa-img" src="${esc(origem)}" alt="Capa de ${esc(item.titulo)}" loading="lazy" onerror="this.parentElement.remove()"></div>`;
+}
+
 // ---------- Render do catálogo ----------
 function filtrar() {
   const termo = campoBusca.value.trim().toLowerCase();
@@ -126,6 +133,7 @@ function renderizar() {
   container.innerHTML = lista.map(i => `
     <div class="col-12 col-sm-6 col-lg-4">
       <article class="card card-item h-100 ${i.categoria}" data-id="${i.id}" tabindex="0" role="button" aria-label="Ver detalhes de ${esc(i.titulo)}">
+      ${capa(i)}
         <div class="card-body">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <span class="badge badge-cat">${NOMES[i.categoria]}</span>
@@ -148,10 +156,13 @@ function renderizarCarrossel() {
   carrosselItens.innerHTML = top.map((i, idx) => `
     <div class="carousel-item ${idx === 0 ? "active" : ""}">
       <div class="slide-destaque ${i.categoria}">
-        <span class="text-muted">${NOMES[i.categoria]} · ${i.ano}</span>
-        <h3>${esc(i.titulo)}</h3>
-        <p>${esc(i.descricao)}</p>
-        <span class="nota" style="color: var(--destaque); font-weight: 700;">${estrelas(i.nota)} ${Number(i.nota).toFixed(1)}</span>
+        ${capa(i, "capa-slide")}
+        <div class="slide-texto">
+          <span class="text-muted">${NOMES[i.categoria]} · ${i.ano}</span>
+          <h3>${esc(i.titulo)}</h3>
+          <p>${esc(i.descricao)}</p>
+          <span class="nota" style="color: var(--destaque); font-weight: 700;">${estrelas(i.nota)} ${Number(i.nota).toFixed(1)}</span>
+        </div>
       </div>
     </div>`).join("");
 }
@@ -163,6 +174,7 @@ function abrirDetalhes(id) {
   itemAberto = item;
   document.getElementById("modal-titulo").textContent = item.titulo;
   document.getElementById("modal-corpo").innerHTML = `
+  ${capa(item, "capa-modal")}
     <p><span class="badge badge-cat ${item.categoria}">${NOMES[item.categoria]}</span></p>
     <p class="mb-1"><strong>Autor/Diretor/Estúdio:</strong> ${esc(item.autor)}</p>
     <p class="mb-1"><strong>Ano:</strong> ${item.ano}</p>
@@ -217,7 +229,8 @@ form.addEventListener("submit", e => {
     categoria: document.getElementById("categoria").value,
     ano: Number(document.getElementById("ano").value),
     nota: Number(document.getElementById("nota").value),
-    descricao: document.getElementById("descricao").value.trim()
+    descricao: document.getElementById("descricao").value.trim(),
+    imagem: document.getElementById("imagem").value.trim()
   };
   itens.unshift(novo);
   salvar();
