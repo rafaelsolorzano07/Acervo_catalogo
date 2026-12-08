@@ -67,6 +67,17 @@ const form = document.getElementById("form-item");
 const modalEl = document.getElementById("modal-detalhes");
 const modal = new bootstrap.Modal(modalEl);
 
+// ---------- Aviso (toast) ----------
+const avisoEl = document.getElementById("aviso");
+const aviso = new bootstrap.Toast(avisoEl, { delay: 2500 });
+
+function mostrarAviso(texto, tipo = "sucesso") {
+  document.getElementById("aviso-texto").textContent = texto;
+  avisoEl.classList.remove("aviso-sucesso", "aviso-remocao");
+  avisoEl.classList.add(tipo === "sucesso" ? "aviso-sucesso" : "aviso-remocao");
+  aviso.show();
+}
+
 let categoriaAtual = "todos";
 let itemAberto = null;
 
@@ -201,6 +212,7 @@ document.getElementById("btn-remover").addEventListener("click", () => {
   salvar();
   modal.hide();
   atualizarTudo();
+  mostrarAviso("Item removido!", "remocao");
 });
 
 // ---------- Busca e filtros ----------
@@ -237,6 +249,7 @@ form.addEventListener("submit", e => {
   form.reset();
   form.classList.remove("was-validated");
   atualizarTudo();
+  mostrarAviso("Item adicionado!");
   document.getElementById("catalogo").scrollIntoView();
 });
 
@@ -246,6 +259,7 @@ document.getElementById("btn-restaurar").addEventListener("click", () => {
   itens = structuredClone(itensPadrao);
   salvar();
   atualizarTudo();
+  mostrarAviso("Catálogo original restaurado!");
 });
 
 // ---------- Início ----------
