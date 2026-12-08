@@ -1,4 +1,3 @@
-// ---------- Dados ----------
 const itensPadrao = [
   { id: 1, titulo: "Interestelar", autor: "Christopher Nolan", categoria: "filme", ano: 2014, nota: 10, descricao: "Astronautas atravessam um buraco de minhoca em busca de um novo lar para a humanidade." },
   { id: 2, titulo: "Your Name", autor: "Makoto Shinkai", categoria: "filme", ano: 2016, nota: 10, descricao: "Dois adolescentes que nunca se viram passam a trocar de corpo e tentam descobrir a conexão entre eles." },
@@ -30,7 +29,6 @@ const itensPadrao = [
   { id: 28, titulo: "O Guia do Mochileiro das Galáxias", autor: "Douglas Adams", categoria: "livro", ano: 1979, nota: 8.5, descricao: "Arthur Dent escapa da destruição da Terra e viaja pelo espaço em uma aventura de humor absurdo." }
 ];
 
-// ---------- Armazenamento (localStorage) ----------
 const CHAVE = "meuAcervo.itens.v1";
 
 function carregar() {
@@ -55,7 +53,6 @@ let itens = carregar();
 
 const NOMES = { filme: "Filme", serie: "Série", jogo: "Jogo", livro: "Livro" };
 
-// ---------- Elementos ----------
 const container = document.getElementById("cards");
 const campoBusca = document.getElementById("busca");
 const filtros = document.getElementById("filtros");
@@ -67,7 +64,7 @@ const form = document.getElementById("form-item");
 const modalEl = document.getElementById("modal-detalhes");
 const modal = new bootstrap.Modal(modalEl);
 
-// ---------- Aviso (toast) ----------
+// --- aviso ---
 const avisoEl = document.getElementById("aviso");
 const aviso = new bootstrap.Toast(avisoEl, { delay: 2500 });
 
@@ -81,27 +78,22 @@ function mostrarAviso(texto, tipo = "sucesso") {
 let categoriaAtual = "todos";
 let itemAberto = null;
 
-// ---------- Segurança: evita injetar HTML digitado pelo usuário ----------
 function esc(texto) {
   const div = document.createElement("div");
   div.textContent = texto;
   return div.innerHTML;
 }
 
-// Converte a nota de 0 a 10 em 5 estrelas
 function estrelas(nota) {
   const cheias = Math.round(nota / 2);
   return "★".repeat(cheias) + "☆".repeat(5 - cheias);
 }
 
-// Capa do item: usa o campo "imagem" (link) ou o arquivo img/<id>.jpg
 function capa(item, extra = "") {
   const origem = item.imagem || (item.id < 100000 ? `img/${item.id}.jpg` : "");
   if (!origem) return "";
     return `<div class="capa ${extra}"><img class="capa-fundo" src="${esc(origem)}" alt="" aria-hidden="true"><img class="capa-img" src="${esc(origem)}" alt="Capa de ${esc(item.titulo)}" loading="lazy" onerror="this.parentElement.remove()"></div>`;
 }
-
-// ---------- Render do catálogo ----------
 function filtrar() {
   const termo = campoBusca.value.trim().toLowerCase();
   return itens.filter(i => {
@@ -110,8 +102,6 @@ function filtrar() {
     return categoriaOk && buscaOk;
   });
 }
-
-// Mostra a quantidade de itens em cada botão de filtro
 const ROTULOS = { todos: "Todos", filme: "Filmes", serie: "Séries", jogo: "Jogos", livro: "Livros" };
 
 function atualizarContadores() {
@@ -161,7 +151,7 @@ function renderizar() {
   vazio.classList.toggle("d-none", lista.length > 0);
 }
 
-// ---------- Carrossel: os 3 itens com maior nota ----------
+// --- carrosel ---
 function renderizarCarrossel() {
   const top = [...itens].sort((a, b) => b.nota - a.nota).slice(0, 3);
   carrosselItens.innerHTML = top.map((i, idx) => `
@@ -178,7 +168,6 @@ function renderizarCarrossel() {
     </div>`).join("");
 }
 
-// ---------- Modal ----------
 function abrirDetalhes(id) {
   const item = itens.find(i => i.id === id);
   if (!item) return;
@@ -215,7 +204,6 @@ document.getElementById("btn-remover").addEventListener("click", () => {
   mostrarAviso("Item removido!", "remocao");
 });
 
-// ---------- Busca e filtros ----------
 campoBusca.addEventListener("input", renderizar);
 seletorOrdem.addEventListener("change", renderizar);
 
@@ -228,7 +216,6 @@ filtros.addEventListener("click", e => {
   renderizar();
 });
 
-// ---------- Formulário com validação ----------
 form.addEventListener("submit", e => {
   e.preventDefault();
   form.classList.add("was-validated");
@@ -253,7 +240,7 @@ form.addEventListener("submit", e => {
   document.getElementById("catalogo").scrollIntoView();
 });
 
-// ---------- Restaurar catálogo original ----------
+// --- restauracao catalogo ---
 document.getElementById("btn-restaurar").addEventListener("click", () => {
   if (!confirm("Isso apaga os itens adicionados e volta ao catálogo original. Continuar?")) return;
   itens = structuredClone(itensPadrao);
@@ -262,7 +249,6 @@ document.getElementById("btn-restaurar").addEventListener("click", () => {
   mostrarAviso("Catálogo original restaurado!");
 });
 
-// ---------- Início ----------
 function atualizarTudo() {
   renderizar();
   renderizarCarrossel();

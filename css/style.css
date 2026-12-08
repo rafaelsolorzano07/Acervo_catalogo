@@ -25,7 +25,6 @@ h1, h2, h3, .navbar-brand {
 
 .text-muted { color: var(--texto-suave) !important; }
 
-/* Navbar */
 .navbar-acervo { background: var(--superficie); border-bottom: 2px solid var(--destaque); }
 .navbar-acervo .navbar-brand { color: var(--destaque); font-size: 1.5rem; }
 .navbar-acervo .nav-link { color: var(--texto); }
@@ -33,12 +32,10 @@ h1, h2, h3, .navbar-brand {
 .navbar-acervo .navbar-toggler { border-color: var(--texto-suave); }
 .navbar-acervo .navbar-toggler-icon { filter: invert(1); }
 
-/* Hero */
 .hero { padding: 6rem 0 5rem; background: linear-gradient(180deg, var(--superficie), var(--fundo)); }
 .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); max-width: 18ch; margin: 0 auto 1rem; }
 .hero .lead { color: var(--texto-suave); margin-bottom: 2rem; }
 
-/* Botões */
 .btn-destaque { background: var(--destaque); color: #14171f; font-weight: 600; border: 0; }
 .btn-destaque:hover, .btn-destaque:focus { background: #ffc857; color: #14171f; }
 
@@ -46,7 +43,6 @@ h1, h2, h3, .navbar-brand {
 .btn-filtro:hover { border-color: var(--destaque); color: var(--destaque); }
 .btn-filtro.active { background: var(--destaque); color: #14171f; border-color: var(--destaque); font-weight: 600; }
 
-/* Formulários */
 .form-control, .form-select {
   background: var(--superficie);
   color: var(--texto);
@@ -60,7 +56,6 @@ h1, h2, h3, .navbar-brand {
 }
 .form-control::placeholder { color: var(--texto-suave); }
 
-/* Cards: a borda superior indica a categoria */
 .card-item {
   background: var(--superficie);
   color: var(--texto);
@@ -83,7 +78,7 @@ h1, h2, h3, .navbar-brand {
 .card-item .nota { color: var(--destaque); font-weight: 700; }
 .card-item .autor { color: var(--texto-suave); font-size: .9rem; }
 
-/* Carrossel */
+/* carrossel */
 .slide-destaque {
   min-height: 260px;
   padding: 3rem 4rem;
@@ -101,12 +96,10 @@ h1, h2, h3, .navbar-brand {
 .slide-destaque h3 { font-size: 2rem; }
 .slide-destaque p { color: var(--texto-suave); max-width: 60ch; }
 
-/* Modal */
 .modal-content { background: var(--superficie); color: var(--texto); border: 1px solid #343a4f; }
 .modal-header, .modal-footer { border-color: #343a4f; }
 .btn-close { filter: invert(1); }
 
-/* Rodapé */
 .footer-acervo { background: var(--superficie); color: var(--texto-suave); margin-top: 3rem; }
 
 @media (max-width: 576px) {
@@ -114,14 +107,12 @@ h1, h2, h3, .navbar-brand {
   .slide-destaque h3 { font-size: 1.5rem; }
 }
 
-/* Etiqueta de categoria (usada também no modal) */
 .badge-cat { background: var(--cor); color: #fff; font-weight: 600; }
 .badge-cat.filme { --cor: var(--filme); }
 .badge-cat.serie { --cor: var(--serie); }
 .badge-cat.jogo  { --cor: var(--jogo); }
 .badge-cat.livro { --cor: var(--livro); }
 
-/* Capas: pôster inteiro na frente, a mesma imagem borrada ao fundo */
 .capa { position: relative; height: 300px; overflow: hidden; background: #0f111a; }
 .capa-fundo {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -130,7 +121,6 @@ h1, h2, h3, .navbar-brand {
 .capa-img { position: relative; width: 100%; height: 100%; object-fit: contain; display: block; }
 .capa-modal { height: 380px; border-radius: .375rem; margin-bottom: 1rem; }
 
-/* ---------- Animações ---------- */
 @keyframes subir {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: none; }
@@ -140,31 +130,25 @@ h1, h2, h3, .navbar-brand {
   to   { opacity: 1; transform: none; }
 }
 
-/* Cards entram ao trocar de filtro ou buscar (com atraso por coluna) */
 #cards > div { animation: subir .45s ease both; }
 #cards > div:nth-child(3n+2) { animation-delay: .06s; }
 #cards > div:nth-child(3n+3) { animation-delay: .12s; }
 
-/* Modal: sobe com um leve zoom */
 .modal.fade .modal-dialog { transform: translateY(40px) scale(.94); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
 .modal.show .modal-dialog { transform: none; }
 .modal-body .capa-modal img.capa-img { animation: zoom-suave .5s ease both; }
 
-/* Destaques: o texto de cada slide entra em sequência */
 .carousel-item.active .slide-texto > * { animation: subir .6s ease both; }
 .carousel-item.active .slide-texto > :nth-child(2) { animation-delay: .1s; }
 .carousel-item.active .slide-texto > :nth-child(3) { animation-delay: .2s; }
 .carousel-item.active .slide-texto > :nth-child(4) { animation-delay: .3s; }
 
-/* Respeita quem desativa animações no sistema */
 @media (prefers-reduced-motion: reduce) {
   #cards > div, .carousel-item.active .slide-texto > *, .modal-body .capa-modal img.capa-img { animation: none; }
 }
 
-/* Setas do carrossel: mais estreitas, para não ficarem sobre o texto */
 .carousel-control-prev, .carousel-control-next { width: 4.5rem; }
 
-/* Destaques com capa */
 .slide-destaque { flex-direction: row; align-items: center; gap: 2rem; }
 .capa-slide { width: 170px; height: 240px; flex: none; border-radius: .375rem; }
 .slide-texto { flex: 1; }
@@ -174,6 +158,6 @@ h1, h2, h3, .navbar-brand {
   .capa-slide { width: 100%; height: 200px; }
 }
 
-/* Aviso (toast) */
+/* aviso */
 .toast { background: var(--superficie); color: var(--texto); border-left: 6px solid var(--jogo) !important; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
 .toast.aviso-remocao { border-left-color: var(--filme) !important; }
